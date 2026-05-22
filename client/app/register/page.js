@@ -23,7 +23,7 @@ export default function RegisterPage() {
 
         e.preventDefault();
 
-        console.log(formData);
+       import API from "../../services/api";
 
     };
 
