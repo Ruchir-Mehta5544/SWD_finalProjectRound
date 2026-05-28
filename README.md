@@ -53,6 +53,13 @@ All seeded owner passwords are:
 owner123
 ```
 
+The seed also creates demo user and admin accounts:
+
+```text
+student@munchies.local / user123
+admin@munchies.local / admin123
+```
+
 Room numbers are validated from `000` to `399`.
 
 ### Frontend
@@ -85,4 +92,5 @@ Open `http://localhost:3000`.
 - `GET /api/booking/my-bookings`
 - `GET /api/booking/owner-bookings`
 - `PUT /api/admin/users/:id/block`
+- `PUT /api/admin/users/:id/role`
 - `PUT /api/admin/users/:id/store-block/:storeId`
