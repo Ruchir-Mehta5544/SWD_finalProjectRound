@@ -8,13 +8,7 @@ export default function OwnerBookingsPage() {
 
     const [bookings, setBookings] = useState([]);
 
-    useEffect(() => {
-
-        fetchBookings();
-
-    }, []);
-
-    const fetchBookings = async () => {
+    async function fetchBookings() {
 
         try {
 
@@ -37,7 +31,17 @@ export default function OwnerBookingsPage() {
 
         }
 
-    };
+    }
+
+    useEffect(() => {
+
+        const timeout = setTimeout(() => {
+            fetchBookings();
+        }, 0);
+
+        return () => clearTimeout(timeout);
+
+    }, []);
 
     const updateStatus = async (
         bookingId,
@@ -72,9 +76,9 @@ export default function OwnerBookingsPage() {
 
     return (
 
-        <div className="p-10">
+        <div className="min-h-screen bg-[#fff7ed] p-6 md:p-10">
 
-            <h1 className="text-4xl font-bold mb-10">
+            <h1 className="text-4xl font-bold text-[#9a3412] mb-10">
 
                 Store Orders
 
@@ -87,7 +91,7 @@ export default function OwnerBookingsPage() {
 
                         <div
                             key={booking._id}
-                            className="bg-white shadow-md rounded-xl p-5"
+                            className="bg-white border border-amber-100 shadow-sm rounded-lg p-5"
                         >
 
                             <h2 className="text-2xl font-bold">
@@ -119,7 +123,7 @@ export default function OwnerBookingsPage() {
                                             "accepted"
                                         )
                                     }
-                                    className="bg-green-500 text-white px-4 py-2 rounded-lg"
+                                    className="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg"
                                 >
                                     Accept
                                 </button>
@@ -131,7 +135,7 @@ export default function OwnerBookingsPage() {
                                             "completed"
                                         )
                                     }
-                                    className="bg-blue-500 text-white px-4 py-2 rounded-lg"
+                                    className="bg-[#8a3ffc] hover:bg-[#6d28d9] text-white px-4 py-2 rounded-lg"
                                 >
                                     Complete
                                 </button>

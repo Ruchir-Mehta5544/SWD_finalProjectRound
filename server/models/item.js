@@ -2,15 +2,28 @@ const mongoose = require("mongoose");
 
 const itemSchema = new mongoose.Schema({
 
-    itemName: String,
+    itemName: {
+        type: String,
+        required: true
+    },
 
-    description: String,
+    description: {
+        type: String
+    },
 
-    price: Number,
+    price: {
+        type: Number,
+        required: true
+    },
 
-    quantity: Number,
+    quantity: {
+        type: Number,
+        required: true
+    },
 
-    image: String,
+    image: {
+        type: String
+    },
 
     store: {
         type: mongoose.Schema.Types.ObjectId,

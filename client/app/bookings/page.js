@@ -8,13 +8,7 @@ export default function BookingsPage() {
 
     const [bookings, setBookings] = useState([]);
 
-    useEffect(() => {
-
-        fetchBookings();
-
-    }, []);
-
-    const fetchBookings = async () => {
+    async function fetchBookings() {
 
         try {
 
@@ -37,7 +31,17 @@ export default function BookingsPage() {
 
         }
 
-    };
+    }
+
+    useEffect(() => {
+
+        const timeout = setTimeout(() => {
+            fetchBookings();
+        }, 0);
+
+        return () => clearTimeout(timeout);
+
+    }, []);
 
     const cancelBooking = async (bookingId) => {
 
@@ -67,9 +71,9 @@ export default function BookingsPage() {
 
     return (
 
-        <div className="p-10">
+        <div className="min-h-screen bg-[#fff7ed] p-6 md:p-10">
 
-            <h1 className="text-4xl font-bold text-orange-500 mb-10">
+            <h1 className="text-4xl font-bold text-[#9a3412] mb-10">
 
                 My Bookings
 
@@ -82,7 +86,7 @@ export default function BookingsPage() {
 
                         <div
                             key={booking._id}
-                            className="bg-white shadow-md rounded-xl p-5"
+                            className="bg-white border border-amber-100 shadow-sm rounded-lg p-5"
                         >
 
                             <h2 className="text-2xl font-bold">
@@ -115,7 +119,7 @@ export default function BookingsPage() {
                                 onClick={() =>
                                     cancelBooking(booking._id)
                                 }
-                                className="bg-red-500 text-white px-4 py-2 rounded-lg mt-4"
+                                className="bg-rose-600 hover:bg-rose-700 text-white px-4 py-2 rounded-lg mt-4"
                             >
                                 Cancel Booking
                             </button>

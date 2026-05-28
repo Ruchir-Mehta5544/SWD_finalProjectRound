@@ -7,41 +7,38 @@ import API from "../../services/api";
 export default function CartPage() {
 
     const [cart, setCart] = useState(null);
-
-    useEffect(() => {
-
-        fetchCart();
-
-    }, []);
+    const [error, setError] = useState("");
 
     const checkout = async () => {
 
-    try {
+        try {
 
-        const token = localStorage.getItem("token");
+            const token = localStorage.getItem("token");
 
-        await API.post(
-            "/booking/checkout",
-            {},
-            {
-                headers: {
-                    authorization: token
+            await API.post(
+                "/booking/checkout",
+                {},
+                {
+                    headers: {
+                        authorization: token
+                    }
                 }
-            }
-        );
+            );
 
-        alert("Booking Placed");
+            alert("Booking Placed");
 
-        window.location.reload();
+            setCart(null);
 
-    } catch(err) {
+        } catch(err) {
 
-        console.log(err);
+            console.log(err);
+            setError(err.response?.data?.message || "Checkout failed");
 
-    }
+        }
 
-};
-    const fetchCart = async () => {
+    };
+
+    async function fetchCart() {
 
         try {
 
@@ -61,10 +58,21 @@ export default function CartPage() {
         } catch(err) {
 
             console.log(err);
+            setCart(null);
 
         }
 
-    };
+    }
+
+    useEffect(() => {
+
+        const timeout = setTimeout(() => {
+            fetchCart();
+        }, 0);
+
+        return () => clearTimeout(timeout);
+
+    }, []);
 
     const removeItem = async (itemId) => {
 
@@ -93,7 +101,7 @@ export default function CartPage() {
 
     if(!cart) {
 
-        return <h1 className="p-10">Cart Empty</h1>;
+        return <h1 className="p-10 min-h-screen bg-[#fff7ed] text-[#7c2d12]">Cart Empty</h1>;
 
     }
 
@@ -109,9 +117,9 @@ export default function CartPage() {
 
     return (
 
-        <div className="p-10">
+        <div className="min-h-screen bg-[#fff7ed] p-6 md:p-10">
 
-            <h1 className="text-4xl font-bold text-orange-500 mb-10">
+            <h1 className="text-4xl font-bold text-[#9a3412] mb-10">
 
                 Your Cart
 
@@ -124,24 +132,24 @@ export default function CartPage() {
 
                         <div
                             key={cartItem.item._id}
-                            className="bg-white shadow-md rounded-xl p-5 flex justify-between items-center"
+                            className="bg-white border border-amber-100 shadow-sm rounded-lg p-5 flex justify-between items-center"
                         >
 
                             <div>
 
-                                <h2 className="text-2xl font-bold">
+                                <h2 className="text-2xl font-bold text-[#2f1b12]">
 
                                     {cartItem.item.itemName}
 
                                 </h2>
 
-                                <p>
+                                <p className="text-[#9a3412] font-semibold">
 
-                                    ₹{cartItem.item.price}
+                                    Rs. {cartItem.item.price}
 
                                 </p>
 
-                                <p>
+                                <p className="text-[#7c2d12]">
 
                                     Quantity:
                                     {" "}
@@ -155,7 +163,7 @@ export default function CartPage() {
                                 onClick={() =>
                                     removeItem(cartItem.item._id)
                                 }
-                                className="bg-red-500 text-white px-4 py-2 rounded-lg"
+                                className="bg-rose-600 hover:bg-rose-700 text-white px-4 py-2 rounded-lg"
                             >
                                 Remove
                             </button>
@@ -167,11 +175,26 @@ export default function CartPage() {
 
             </div>
 
-            <h1 className="text-3xl font-bold mt-10">
+            <h1 className="text-3xl font-bold mt-10 text-[#2f1b12]">
 
-                Total: ₹{total}
+                Total: Rs. {total}
 
             </h1>
+
+            {
+                error && (
+                    <p className="mt-4 text-rose-700">
+                        {error}
+                    </p>
+                )
+            }
+
+            <button
+                onClick={checkout}
+                className="mt-6 bg-[#ea580c] hover:bg-[#c2410c] text-white px-6 py-3 rounded-lg"
+            >
+                Checkout
+            </button>
 
         </div>
 
