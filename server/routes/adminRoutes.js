@@ -31,6 +31,72 @@ router.get("/users", async (req, res) => {
 });
 
 
+// LIST STORES FOR STORE-SPECIFIC BLOCKING
+
+router.get("/stores", async (req, res) => {
+
+    try {
+
+        const stores = await Store.find()
+            .populate("owner", "name email")
+            .sort({ hostel: 1, roomNumber: 1 });
+
+        res.json(stores);
+
+    } catch(err) {
+
+        res.status(500).json(err);
+
+    }
+
+});
+
+
+// UPDATE USER ROLE
+
+router.put("/users/:id/role", async (req, res) => {
+
+    try {
+
+        const allowedRoles = [
+            "user",
+            "owner",
+            "admin"
+        ];
+
+        if(!allowedRoles.includes(req.body.role)) {
+            return res.status(400).json({
+                message: "Invalid role"
+            });
+        }
+
+        const user = await User.findByIdAndUpdate(
+            req.params.id,
+            {
+                role: req.body.role
+            },
+            {
+                returnDocument: "after"
+            }
+        ).select("-password");
+
+        if(!user) {
+            return res.status(404).json({
+                message: "User not found"
+            });
+        }
+
+        res.json(user);
+
+    } catch(err) {
+
+        res.status(500).json(err);
+
+    }
+
+});
+
+
 // BLOCK OR UNBLOCK USER GLOBALLY
 
 router.put("/users/:id/block", async (req, res) => {
@@ -43,7 +109,7 @@ router.put("/users/:id/block", async (req, res) => {
                 isBlocked: Boolean(req.body.isBlocked)
             },
             {
-                new: true
+                returnDocument: "after"
             }
         ).select("-password");
 
@@ -94,7 +160,7 @@ router.put("/users/:id/store-block/:storeId", async (req, res) => {
             req.params.id,
             update,
             {
-                new: true
+                returnDocument: "after"
             }
         ).select("-password");
 

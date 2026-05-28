@@ -91,6 +91,44 @@ const seed = async () => {
     await connectDB();
 
     const password = await bcrypt.hash("owner123", 10);
+    const userPassword = await bcrypt.hash("user123", 10);
+    const adminPassword = await bcrypt.hash("admin123", 10);
+
+    await User.findOneAndUpdate(
+        {
+            email: "student@munchies.local"
+        },
+        {
+            name: "Demo Student",
+            email: "student@munchies.local",
+            password: userPassword,
+            role: "user",
+            isBlocked: false
+        },
+        {
+            upsert: true,
+            returnDocument: "after",
+            setDefaultsOnInsert: true
+        }
+    );
+
+    await User.findOneAndUpdate(
+        {
+            email: "admin@munchies.local"
+        },
+        {
+            name: "Munchies Admin",
+            email: "admin@munchies.local",
+            password: adminPassword,
+            role: "admin",
+            isBlocked: false
+        },
+        {
+            upsert: true,
+            returnDocument: "after",
+            setDefaultsOnInsert: true
+        }
+    );
 
     for(const hostel of HOSTELS) {
         const slug = slugify(hostel);
@@ -153,6 +191,8 @@ const seed = async () => {
 
     console.log(`Seeded ${HOSTELS.length} hostel owners and starter stores.`);
     console.log("Owner login password for seeded accounts: owner123");
+    console.log("Demo user login: student@munchies.local / user123");
+    console.log("Demo admin login: admin@munchies.local / admin123");
 
     process.exit(0);
 };
