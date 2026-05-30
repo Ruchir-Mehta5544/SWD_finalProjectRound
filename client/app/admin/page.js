@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 
-import Navbar from "../../components/Navbar";
 import API from "../../services/api";
 
 export default function AdminPage() {
@@ -120,7 +119,7 @@ export default function AdminPage() {
 
     return (
         <div className="min-h-screen bg-[#fff7ed]">
-            <Navbar />
+        
 
             <main className="p-6 md:p-10 max-w-7xl mx-auto">
                 <h1 className="text-4xl font-bold text-[#9a3412]">

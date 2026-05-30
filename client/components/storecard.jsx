@@ -6,7 +6,7 @@ export default function StoreCard({ store }) {
 
         <Link href={`/store/${store._id}`}>
 
-            <div className="bg-white border border-amber-100 p-4 rounded-lg shadow-sm cursor-pointer hover:-translate-y-1 hover:shadow-lg duration-200">
+            <div className="bg-white border border-amber-100 p-4 rounded-lg shadow-sm cursor-pointer hover:-translate-y-2 hover:shadow-lg duration-200">
 
                 <img
                     src="https://placehold.co/600x400/ea580c/fff7ed?text=Munchies"

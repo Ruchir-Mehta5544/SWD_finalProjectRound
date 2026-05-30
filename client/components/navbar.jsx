@@ -11,7 +11,7 @@ export default function Navbar() {
         const timeout = setTimeout(() => {
             const storedUser = localStorage.getItem("user");
 
-            if(storedUser) {
+            if (storedUser) {
                 setUser(JSON.parse(storedUser));
             }
         }, 0);
@@ -25,11 +25,11 @@ export default function Navbar() {
         setUser(null);
         window.location.href = "/login";
     };
-
+    const navLinkStyle =
+        "cursor-pointer relative transition-all duration-300 hover:text-amber-200 after:content-[''] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[2px] after:bg-white after:transition-all after:duration-300 hover:after:w-full";
     return (
 
-        <div className="bg-[#8a3ffc] text-white p-4 flex flex-col md:flex-row gap-4 md:items-center justify-between shadow-sm">
-
+        <div className="bg-[#C65A1E] text-white p-4 flex flex-col md:flex-row gap-4 md:items-center justify-between shadow-lg backdrop-blur-sm sticky top-0 z-50">
             <Link href="/">
                 <h1 className="text-2xl font-bold tracking-wide">
                     Munchies
@@ -57,13 +57,13 @@ export default function Navbar() {
                 }
 
                 <Link href="/cart">
-                    <button className="cursor-pointer hover:text-amber-200">
+                    <button className={navLinkStyle}>
                         Cart
                     </button>
                 </Link>
 
                 <Link href="/bookings">
-                    <button className="cursor-pointer hover:text-amber-200">
+                    <button className={navLinkStyle}>
                         Bookings
                     </button>
                 </Link>

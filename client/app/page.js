@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 import API from "../services/api";
 
-import Navbar from "../components/Navbar";
+// import Navbar from "../components/Navbar";
 import StoreCard from "../components/Storecard";
 
 export default function Home() {
@@ -41,23 +41,28 @@ export default function Home() {
 
         <div className="min-h-screen bg-[#fff7ed]">
 
-            <Navbar />
+            
 
             <main className="p-6 md:p-10 max-w-7xl mx-auto">
 
-                <h1 className="text-4xl md:text-5xl font-bold text-[#9a3412]">
+    <div className="bg-gradient-to-r from-orange-100 to-orange-50 rounded-3xl p-8 md:p-12 shadow-md mb-10">
 
-                    Late Night Cravings?
+        <h1 className="text-5xl md:text-6xl font-extrabold text-[#A63D14]">
 
-                </h1>
+            Late Night Cravings?
 
-                <p className="mt-3 text-[#7c2d12] max-w-2xl">
+        </h1>
 
-                    Order from hostel stores across BITS Hyderabad.
+        <p className="mt-4 text-lg text-[#7c2d12] max-w-2xl">
 
-                </p>
+            Order snacks, drinks and essentials from hostel stores across BITS Hyderabad.
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-10">
+        </p>
+
+
+    </div>
+
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-10">
 
                     {
                         stores.map((store) => (
